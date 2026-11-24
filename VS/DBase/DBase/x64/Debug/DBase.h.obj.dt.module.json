@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "DBase\\x64\\Debug\\DBase.obj",
+            "outputs": [
+                "DBase\\x64\\Debug\\DBase.h.obj.dt.module.json",
+                "DBase\\x64\\Debug\\DBase.h.obj.dt.d.json",
+                "DBase\\x64\\Debug\\DBase.pch"
+            ],
+            "requires": []
+        }
+    ]
+}
