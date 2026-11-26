@@ -225,6 +225,36 @@ private: System::Void textBox3_TextChanged(System::Object^ sender, System::Event
 private: System::Void groupBox1_Enter(System::Object^ sender, System::EventArgs^ e) {
 }
 private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	double firstNum = 0;   //Convert::ToDouble(txtFirstNumber->Text->Trim());
+	double secondNum = 0;  // Convert::ToInt64(txtSecondNumber->Text->Trim());
+	double answer = 0;
+
+	//double value;
+	if (!Double::TryParse(textBox1->Text, firstNum)){
+		MessageBox::Show(" First Number is Not a number!");
+		return;
+	}
+
+	if (!Double::TryParse(textBox2->Text, secondNum)){
+		MessageBox::Show("Second Number is Not a number!");
+		return;
+	}
+
+	if (radioButton1->Checked)
+		answer = firstNum + secondNum;
+	else if (radioButton2->Checked)
+		answer = firstNum - secondNum;
+	else if (radioButton3->Checked)
+		answer = firstNum * secondNum;
+	else if (radioButton4->Checked)
+		answer = firstNum / secondNum;
+	else {
+		MessageBox::Show("Please select one of the options");
+		return;
+	}
+
+	textBox3->Text = Convert::ToString(answer);
 }
 };
 }
