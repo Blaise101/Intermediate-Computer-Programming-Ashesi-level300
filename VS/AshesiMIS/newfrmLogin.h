@@ -23,7 +23,7 @@ namespace AshesiMIS {
 		MySqlDataAdapter^ sqlDA = gcnew MySqlDataAdapter();
 		MySqlDataReader^ sqlDR;
 		DataTable^ sqlDT = gcnew DataTable();
-		String^ ConnectionStr = "datasource=localhost; port=3306;username=blaisedb; password=blaise; database=ashesimis";
+		String^ ConnectionStr = "datasource=localhost; port=3307;username=blaisedb; password=blaise; database=ashesimis";
 		User^ user = gcnew User();
 
 		newfrmLogin(void)
@@ -171,6 +171,7 @@ namespace AshesiMIS {
 			this->MinimizeBox = false;
 			this->Name = L"newfrmLogin";
 			this->Text = L"AshesiMIS";
+			this->Load += gcnew System::EventHandler(this, &newfrmLogin::newfrmLogin_Load);
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
@@ -179,26 +180,34 @@ namespace AshesiMIS {
 	private: System::Void cancelbtn_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->Close();
 	}
+
 private: System::Void loginbtn_Click(System::Object^ sender, System::EventArgs^ e) {
+
 	String^ email = emailBox->Text->Trim();
 	String^ password = passwordBox->Text->Trim();
 
 	if (email->Length == 0 || password->Length == 0) {
-		MessageBox::Show("Please enter and password", "", MessageBoxButtons::OK);
+		MessageBox::Show("Please enter email and password");
 		return;
 	}
 
 	try {
 
-		sqlConn->ConnectionString = ConnectionStr;
+		sqlCmd->Parameters->Clear();
+
 		sqlConn->Open();
+
 		sqlCmd->Connection = sqlConn;
-		sqlCmd->CommandText = "SELECT * FROM users where email=@email AND password=@pwd";
+		sqlCmd->CommandText =
+			"SELECT * FROM users WHERE email=@email AND password=@pwd";
+
 		sqlCmd->Parameters->AddWithValue("@email", email);
 		sqlCmd->Parameters->AddWithValue("@pwd", password);
+
 		sqlDR = sqlCmd->ExecuteReader();
 
 		if (sqlDR->Read()) {
+
 			user->id = Convert::ToInt32(sqlDR["id"]);
 			user->fName = sqlDR["FirstName"]->ToString();
 			user->lName = sqlDR["LastName"]->ToString();
@@ -206,18 +215,34 @@ private: System::Void loginbtn_Click(System::Object^ sender, System::EventArgs^ 
 			user->password = sqlDR["Password"]->ToString();
 			user->roleNum = Convert::ToInt32(sqlDR["Role"]);
 
-			MessageBox::Show("Hello " + sqlDR["FirstName"]);
+			MessageBox::Show("Hello " + user->fName);
+
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
 			this->Close();
 		}
 		else {
-			MessageBox::Show("Email or Password is incorrect", "", MessageBoxButtons::OK);
-			return;
+			MessageBox::Show("Email or Password is incorrect");
 		}
+
 	}
-	catch (Exception^ e) {
-		MessageBox::Show("Failed to connect to database " + e->Message,
-			"Data Base Error Connection", MessageBoxButtons::OK);
+	catch (Exception^ ex) {
+
+		MessageBox::Show(
+			"Failed to connect to database: " + ex->Message,
+			"Database Error"
+		);
 	}
+	finally {
+
+		if (sqlDR != nullptr && !sqlDR->IsClosed)
+			sqlDR->Close();
+
+		if (sqlConn->State == ConnectionState::Open)
+			sqlConn->Close();
+	}
+}
+
+private: System::Void newfrmLogin_Load(System::Object^ sender, System::EventArgs^ e) {
 }
 };
 }

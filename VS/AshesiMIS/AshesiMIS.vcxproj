@@ -135,12 +135,24 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="frmCourses.cpp" />
+    <ClCompile Include="frmDepartment.cpp" />
     <ClCompile Include="frmMain.cpp" />
+    <ClCompile Include="frmProgrammes.cpp" />
     <ClCompile Include="mainProgram.cpp" />
     <ClCompile Include="newfrmLogin.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="frmCourses.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmDepartment.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="frmMain.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmProgrammes.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="newfrmLogin.h">
@@ -149,8 +161,17 @@
     <ClInclude Include="user.h" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frmCourses.resx">
+      <DependentUpon>frmCourses.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDepartment.resx">
+      <DependentUpon>frmDepartment.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmProgrammes.resx">
+      <DependentUpon>frmProgrammes.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="newfrmLogin.resx">
       <DependentUpon>newfrmLogin.h</DependentUpon>
