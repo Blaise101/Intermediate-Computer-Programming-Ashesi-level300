@@ -1,0 +1,21 @@
+UARMS - START HERE
+=================
+
+1. Start XAMPP Apache and MySQL (MariaDB).
+2. The current working database is `uarms`; do not re-import the main setup if it already contains the 15 tables.
+3. For a useful presentation scenario, optionally import Database/04_presentation_demo_data.sql with `uarms` selected in phpMyAdmin.
+4. Open PowerShell in this folder and run:
+      .\Scripts\run_preflight.ps1
+5. Open VisualStudioProject/UARMS.sln in Visual Studio 2022.
+6. Select Debug | x64, then Build > Rebuild Solution. This responsive UI revision changes Forms.cpp after the previously confirmed build, so rebuild this exact archive before presenting.
+7. Press Ctrl+F5 to run the application.
+8. The Admin workspace opens on the Persons grid with a left navigation sidebar and full-size visible page tabs. Faculty and Student tabs/actions are also full-size. Toolbars and grids have dedicated layout rows; they cannot overlap because of Dock order. Toolbars wrap when needed.
+9. First complete Documentation/UI_LAYOUT_AND_RESIZE_TESTS.md to check for clipped/overlapping controls, then follow Documentation/PRESENTATION_GUIDE.md and record live tests in Documentation/FINAL_READINESS_CHECKLIST.md.
+
+Demo accounts
+-------------
+Admin:   admin   / Admin@12345
+Faculty: faculty / Faculty@12345
+Student: student / Student@12345
+
+See HOW_TO_RUN.md for installation details and troubleshooting.

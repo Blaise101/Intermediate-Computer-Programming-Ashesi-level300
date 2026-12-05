@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup><Filter Include="Source Files"><UniqueIdentifier>{D2A8B8B1-41B0-4C7C-8B6E-EE9D8FC6B6A1}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files"><UniqueIdentifier>{4B25DCC4-FB8D-4E0C-909C-47B5C4E8EAB1}</UniqueIdentifier></Filter>
+    <Filter Include="Configuration"><UniqueIdentifier>{D61C3338-E018-4AD5-A5DA-65BAA7410DA1}</UniqueIdentifier></Filter></ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\main.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="Source\Database.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="Source\Security.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="Source\Services.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="Source\Forms.cpp"><Filter>Source Files</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Include\UARMS\Models.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="Include\UARMS\Database.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="Include\UARMS\Security.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="Include\UARMS\Services.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="Include\UARMS\Forms.h"><Filter>Header Files</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup><None Include="config\appsettings.ini"><Filter>Configuration</Filter></None></ItemGroup>
+</Project>

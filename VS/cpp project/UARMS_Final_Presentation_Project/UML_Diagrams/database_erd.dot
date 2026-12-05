@@ -1,0 +1,42 @@
+digraph UARMS_ERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.32", ranksep="0.65", fontname="Arial",
+         label="UARMS - MySQL Database / Entity Relationship Diagram", labelloc=t, fontsize=20, splines=polyline];
+  node [shape=plain, fontname="Arial", fontsize=8];
+  edge [fontname="Arial", fontsize=7, color="#536C80", arrowsize=0.6];
+  persons [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCE8F1"><B>persons</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> person_id</TD></TR><TR><TD ALIGN="LEFT">first_name, last_name, other_names</TD></TR><TR><TD ALIGN="LEFT">email, phone, gender, date_of_birth, address</TD></TR></TABLE> >];
+  users [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8F0F6"><B>users</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> user_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> person_id (unique)</TD></TR><TR><TD ALIGN="LEFT">username, password_salt, password_hash</TD></TR><TR><TD ALIGN="LEFT">role, is_active</TD></TR></TABLE> >];
+  departments [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8F0F6"><B>departments</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> department_id</TD></TR><TR><TD ALIGN="LEFT">code, name, description, is_active</TD></TR></TABLE> >];
+  programmes [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8F0F6"><B>programmes</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> programme_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> department_id</TD></TR><TR><TD ALIGN="LEFT">code, name, duration_years, required_credits</TD></TR></TABLE> >];
+  students [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DDF2EE"><B>students</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK/FK</B> person_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> programme_id</TD></TR><TR><TD ALIGN="LEFT">student_number, admission_date, entry_year, status</TD></TR></TABLE> >];
+  faculty [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DDF2EE"><B>faculty</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK/FK</B> person_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> department_id</TD></TR><TR><TD ALIGN="LEFT">employee_number, title, hire_date, status</TD></TR></TABLE> >];
+  admin_staff [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DDF2EE"><B>admin_staff</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK/FK</B> person_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> department_id (nullable)</TD></TR><TR><TD ALIGN="LEFT">employee_number, job_title, hire_date, status</TD></TR></TABLE> >];
+  semesters [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8F0F6"><B>semesters</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> semester_id</TD></TR><TR><TD ALIGN="LEFT">academic_year, term, starts_on, ends_on</TD></TR><TR><TD ALIGN="LEFT">is_current, is_active</TD></TR></TABLE> >];
+  courses [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8F0F6"><B>courses</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> course_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> department_id, programme_id (nullable)</TD></TR><TR><TD ALIGN="LEFT">course_code, title, credits, level, is_active</TD></TR></TABLE> >];
+  course_sections [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8F0F6"><B>course_sections</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> section_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> course_id, semester_id, faculty_id</TD></TR><TR><TD ALIGN="LEFT">section_code, capacity, is_active</TD></TR></TABLE> >];
+  enrollments [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FCEBD7"><B>enrollments</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> enrollment_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> student_id, section_id</TD></TR><TR><TD ALIGN="LEFT">enrolled_on, status</TD></TR><TR><TD ALIGN="LEFT">UNIQUE(student_id, section_id)</TD></TR></TABLE> >];
+  grades [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FCEBD7"><B>grades</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> grade_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> enrollment_id (unique), graded_by</TD></TR><TR><TD ALIGN="LEFT">letter_grade, numeric_score, grade_points</TD></TR><TR><TD ALIGN="LEFT">feedback, graded_at</TD></TR></TABLE> >];
+  fees [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FCEBD7"><B>fees</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> fee_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> student_id, semester_id</TD></TR><TR><TD ALIGN="LEFT">description, amount, paid_amount</TD></TR><TR><TD ALIGN="LEFT">due_date, status</TD></TR></TABLE> >];
+  graduation_classifications [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8F0F6"><B>graduation_classifications</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> class_id</TD></TR><TR><TD ALIGN="LEFT">class_name, min_cgpa, sort_order</TD></TR></TABLE> >];
+  audit_logs [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8F0F6"><B>audit_logs</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> audit_id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> user_id (nullable)</TD></TR><TR><TD ALIGN="LEFT">action, entity_name, entity_key, details, created_at</TD></TR></TABLE> >];
+  persons -> users [label="1 to 0..1"];
+  persons -> students [label="1 to 0..1"];
+  persons -> faculty [label="1 to 0..1"];
+  persons -> admin_staff [label="1 to 0..1"];
+  departments -> programmes [label="1 to many"];
+  departments -> faculty [label="1 to many"];
+  departments -> admin_staff [label="1 to many"];
+  departments -> courses [label="1 to many"];
+  programmes -> students [label="1 to many"];
+  programmes -> courses [label="1 to many"];
+  courses -> course_sections [label="1 to many"];
+  semesters -> course_sections [label="1 to many"];
+  faculty -> course_sections [label="assigned lecturer"];
+  students -> enrollments [label="1 to many"];
+  course_sections -> enrollments [label="1 to many"];
+  enrollments -> grades [label="1 to 0..1"];
+  faculty -> grades [label="graded_by"];
+  students -> fees [label="1 to many"];
+  semesters -> fees [label="1 to many"];
+  semesters -> course_sections;
+  users -> audit_logs [label="1 to many"];
+}

@@ -1,0 +1,47 @@
+digraph UARMS_ClassDiagram {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.34", ranksep="0.7", fontname="Arial",
+         label="UARMS - UML Class Diagram", labelloc=t, fontsize=22, splines=polyline, compound=true];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [fontname="Arial", fontsize=8, color="#52687A", arrowsize=0.7];
+  Person [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#29445E"><TR><TD BGCOLOR="#DCE8F1"><B><I>Person</I> (abstract)</B></TD></TR><TR><TD ALIGN="LEFT">- personId: long<br align="left"/>- firstName: string<br align="left"/>- lastName: string<br align="left"/>- otherNames: string<br align="left"/>- email: string<br align="left"/>- phone: string<br align="left"/>- dateOfBirth: Date<br align="left"/>- address: string</TD></TR><TR><TD ALIGN="LEFT">+ GetDisplayName(): string<br align="left"/>+ GetRoleDescription(): string</TD></TR></TABLE> >];
+  Student [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#287C76"><TR><TD BGCOLOR="#DDF2EE"><B>Student</B></TD></TR><TR><TD ALIGN="LEFT">- studentNumber: string<br align="left"/>- programmeId: long<br align="left"/>- admissionDate: Date<br align="left"/>- status: string</TD></TR><TR><TD ALIGN="LEFT">+ GetRoleDescription(): string</TD></TR></TABLE> >];
+  Faculty [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#287C76"><TR><TD BGCOLOR="#DDF2EE"><B>Faculty</B></TD></TR><TR><TD ALIGN="LEFT">- employeeNumber: string<br align="left"/>- departmentId: long<br align="left"/>- title: string<br align="left"/>- hireDate: Date<br align="left"/>- status: string</TD></TR><TR><TD ALIGN="LEFT">+ GetRoleDescription(): string</TD></TR></TABLE> >];
+  AdminStaff [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#287C76"><TR><TD BGCOLOR="#DDF2EE"><B>AdminStaff</B></TD></TR><TR><TD ALIGN="LEFT">- employeeNumber: string<br align="left"/>- departmentId: long?<br align="left"/>- jobTitle: string<br align="left"/>- hireDate: Date<br align="left"/>- status: string</TD></TR><TR><TD ALIGN="LEFT">+ GetRoleDescription(): string</TD></TR></TABLE> >];
+  UserSession [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5EAF6"><B>UserSession</B></TD></TR><TR><TD ALIGN="LEFT">- userId: long<br align="left"/>- personId: long<br align="left"/>- username: string<br align="left"/>- role: string<br align="left"/>- fullName: string<br align="left"/>- profile: Person</TD></TR></TABLE> >];
+  Department [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5EAF6"><B>Department</B></TD></TR><TR><TD ALIGN="LEFT">- departmentId: long<br align="left"/>- code: string<br align="left"/>- name: string<br align="left"/>- isActive: bool</TD></TR></TABLE> >];
+  Programme [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5EAF6"><B>Programme</B></TD></TR><TR><TD ALIGN="LEFT">- programmeId: long<br align="left"/>- departmentId: long<br align="left"/>- code: string<br align="left"/>- name: string<br align="left"/>- requiredCredits: int</TD></TR></TABLE> >];
+  Course [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5EAF6"><B>Course</B></TD></TR><TR><TD ALIGN="LEFT">- courseId: long<br align="left"/>- departmentId: long<br align="left"/>- programmeId: long?<br align="left"/>- courseCode: string<br align="left"/>- title: string<br align="left"/>- credits: int<br align="left"/>- level: int<br align="left"/>- isActive: bool</TD></TR></TABLE> >];
+  Semester [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5EAF6"><B>Semester</B></TD></TR><TR><TD ALIGN="LEFT">- semesterId: long<br align="left"/>- academicYear: string<br align="left"/>- term: string<br align="left"/>- startsOn: Date<br align="left"/>- endsOn: Date<br align="left"/>- isCurrent: bool</TD></TR></TABLE> >];
+  Section [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5EAF6"><B>CourseSection</B></TD></TR><TR><TD ALIGN="LEFT">- sectionId: long<br align="left"/>- courseId: long<br align="left"/>- semesterId: long<br align="left"/>- facultyId: long<br align="left"/>- sectionCode: string<br align="left"/>- capacity: int</TD></TR></TABLE> >];
+  Enrollment [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#FCEBD7"><B>Enrollment</B></TD></TR><TR><TD ALIGN="LEFT">- enrollmentId: long<br align="left"/>- studentId: long<br align="left"/>- sectionId: long<br align="left"/>- enrolledOn: Date<br align="left"/>- status: string</TD></TR></TABLE> >];
+  Grade [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#FCEBD7"><B>Grade</B></TD></TR><TR><TD ALIGN="LEFT">- gradeId: long<br align="left"/>- enrollmentId: long<br align="left"/>- letterGrade: string<br align="left"/>- numericScore: decimal<br align="left"/>- gradePoints: decimal<br align="left"/>- gradedBy: long?</TD></TR></TABLE> >];
+  Fee [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#FCEBD7"><B>Fee</B></TD></TR><TR><TD ALIGN="LEFT">- feeId: long<br align="left"/>- studentId: long<br align="left"/>- semesterId: long<br align="left"/>- amount: decimal<br align="left"/>- paidAmount: decimal<br align="left"/>- dueDate: Date<br align="left"/>- status: string</TD></TR></TABLE> >];
+  User [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E5EAF6"><B>User</B></TD></TR><TR><TD ALIGN="LEFT">- userId: long<br align="left"/>- personId: long<br align="left"/>- username: string<br align="left"/>- passwordSalt: string<br align="left"/>- passwordHash: string<br align="left"/>- role: enum<br align="left"/>- isActive: bool</TD></TR></TABLE> >];
+  Auth [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E8F0F6"><B>AuthService</B></TD></TR><TR><TD ALIGN="LEFT">+ Login(username, password): UserSession</TD></TR></TABLE> >];
+  Academic [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E8F0F6"><B>AcademicService</B></TD></TR><TR><TD ALIGN="LEFT">+ GetAvailableSections()<br align="left"/>+ Enroll()<br align="left"/>+ GetTranscript()<br align="left"/>+ GetFacultyRoster()<br align="left"/>+ SaveGrade()</TD></TR></TABLE> >];
+  Report [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E8F0F6"><B>ReportService</B></TD></TR><TR><TD ALIGN="LEFT">+ GetGraduationList()<br align="left"/>+ GetTranscriptByStudentNumber()</TD></TR></TABLE> >];
+  Database [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E8F0F6"><B>Database</B></TD></TR><TR><TD ALIGN="LEFT">+ OpenConnection()<br align="left"/>+ Query()<br align="left"/>+ Execute()<br align="left"/>+ Scalar()</TD></TR></TABLE> >];
+  Student -> Person [arrowhead=empty, label="inherits"];
+  Faculty -> Person [arrowhead=empty, label="inherits"];
+  AdminStaff -> Person [arrowhead=empty, label="inherits"];
+  Person -> User [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..1"];
+  UserSession -> Person [style=dashed, arrowhead=vee, label="holds derived profile"];
+  Department -> Programme [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..*"];
+  Programme -> Student [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..*"];
+  Department -> Faculty [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..*"];
+  Department -> Course [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..*"];
+  Course -> Section [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..*"];
+  Semester -> Section [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..*"];
+  Faculty -> Section [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..*"];
+  Student -> Enrollment [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..*"];
+  Section -> Enrollment [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..*"];
+  Enrollment -> Grade [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..1"];
+  Student -> Fee [dir=both, arrowtail=none, arrowhead=vee, label="1 : 0..*"];
+  Auth -> User [style=dashed, arrowhead=vee];
+  Auth -> Database [style=dashed, arrowhead=vee];
+  Academic -> Database [style=dashed, arrowhead=vee];
+  Report -> Database [style=dashed, arrowhead=vee];
+  {rank=same; Student; Faculty; AdminStaff;}
+  {rank=same; Department; Programme; Course; Semester;}
+  {rank=same; Enrollment; Grade; Fee;}
+}

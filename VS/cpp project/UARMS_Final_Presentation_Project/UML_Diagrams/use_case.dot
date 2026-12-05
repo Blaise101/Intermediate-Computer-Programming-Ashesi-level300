@@ -1,0 +1,36 @@
+digraph UARMS_UseCases {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.42", ranksep="0.72", fontname="Arial", labelloc=t,
+         label="UARMS - UML Use Case Diagram", fontsize=22, splines=ortho];
+  node [fontname="Arial", fontsize=10, color="#29445E", penwidth=1.2];
+  edge [fontname="Arial", fontsize=8, color="#6C7D8E", arrowsize=0.65];
+  Student [shape=box, style="rounded,filled", fillcolor="#E5F4F3", label="«actor»\nStudent"];
+  Faculty [shape=box, style="rounded,filled", fillcolor="#E5F4F3", label="«actor»\nFaculty"];
+  Admin [shape=box, style="rounded,filled", fillcolor="#E5F4F3", label="«actor»\nAdmin Staff / Administrator"];
+  subgraph cluster_system {
+    label="University Academic Record Management System (UARMS)";
+    color="#8CA4B8"; style="rounded"; penwidth=1.4; margin=22;
+    Login [shape=ellipse, style=filled, fillcolor="#F1F5F8", label="Authenticate / Sign in"];
+    Register [shape=ellipse, style=filled, fillcolor="#E2F3F0", label="Register for semester courses"];
+    Transcript [shape=ellipse, style=filled, fillcolor="#E2F3F0", label="View academic transcript"];
+    Fees [shape=ellipse, style=filled, fillcolor="#E2F3F0", label="View fee balances"];
+    ViewSections [shape=ellipse, style=filled, fillcolor="#E2F3F0", label="View available course sections"];
+    FacultySections [shape=ellipse, style=filled, fillcolor="#EAF0FA", label="View assigned course sections"];
+    Roster [shape=ellipse, style=filled, fillcolor="#EAF0FA", label="View section roster"];
+    Grade [shape=ellipse, style=filled, fillcolor="#EAF0FA", label="Assign / update grades"];
+    ManagePeople [shape=ellipse, style=filled, fillcolor="#FFF3DE", label="Capture and maintain people\n(Student / Faculty / Admin Staff)"];
+    ManageCatalog [shape=ellipse, style=filled, fillcolor="#FFF3DE", label="Manage departments, programmes\nand courses"];
+    ManageTeaching [shape=ellipse, style=filled, fillcolor="#FFF3DE", label="Manage semesters and\ncourse sections"];
+    ManageUsers [shape=ellipse, style=filled, fillcolor="#FFF3DE", label="Manage user accounts and roles"];
+    ManageFees [shape=ellipse, style=filled, fillcolor="#FFF3DE", label="Maintain student fees"];
+    ManageRules [shape=ellipse, style=filled, fillcolor="#FFF3DE", label="Configure graduation credits\nand classification bands"];
+    TranscriptLookup [shape=ellipse, style=filled, fillcolor="#FFF3DE", label="Generate student transcript"];
+    Graduation [shape=ellipse, style=filled, fillcolor="#FFF3DE", label="Generate graduating-student list"];
+    Integrity [shape=ellipse, style=filled, fillcolor="#FCE9E8", label="Enforce role access and\nacademic-record integrity"];
+  }
+  Student -> Login; Student -> ViewSections; Student -> Register; Student -> Transcript; Student -> Fees;
+  Faculty -> Login; Faculty -> FacultySections; Faculty -> Roster; Faculty -> Grade;
+  Admin -> Login; Admin -> ManagePeople; Admin -> ManageCatalog; Admin -> ManageTeaching; Admin -> ManageUsers; Admin -> ManageFees; Admin -> ManageRules; Admin -> TranscriptLookup; Admin -> Graduation;
+  Register -> Integrity [style=dashed, label="checks student, semester, capacity"];
+  Grade -> Integrity [style=dashed, label="checks assigned faculty"];
+  Transcript -> Integrity [style=dashed, label="own student ID"];
+}
